@@ -1,0 +1,22 @@
+{% extends "eleeeh/base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article>
+    <h2>{{ post.title }}</h2>
+    <p>By <a href="{% url 'user_posts' post.author.pk %}">{{ post.author.username }}</a> on {{ post.created_at }}</p>
+    <p>{{ post.content|linebreaks }}</p>
+    <p>
+        Tags:
+        {% for tag in post.tags.all %}
+            <a href="{% url 'tag_detail' tag.pk %}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            None
+        {% endfor %}
+    </p>
+</article>
+<p>
+    <a href="{% url 'post_update' post.pk %}">Update</a> |
+    <a href="{% url 'post_delete' post.pk %}">Delete</a> |
+    <a href="{% url 'post_list' %}">All posts</a>
+</p>
+{% endblock %}

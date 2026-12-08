@@ -1,0 +1,13 @@
+{% extends "eleeeh/base.html" %}
+{% block title %}{{ profile.user.username }}'s profile{% endblock %}
+{% block content %}
+<h2>Profile of {{ profile.user.username }}</h2>
+<p><strong>Bio:</strong> {{ profile.bio }}</p>
+<p><strong>Location:</strong> {{ profile.location }}</p>
+<p><strong>Birth date:</strong> {{ profile.birth_date }}</p>
+<p>
+    <a href="{% url 'profile_update' profile.pk %}">Update</a> |
+    <a href="{% url 'profile_delete' profile.pk %}">Delete</a> |
+    <a href="{% url 'user_list' %}">Back to users</a>
+</p>
+{% endblock %}

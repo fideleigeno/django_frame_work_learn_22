@@ -1,0 +1,13 @@
+{% extends "eleeeh/base.html" %}
+{% block title %}Tags{% endblock %}
+{% block content %}
+<h2>Tags</h2>
+<p><a href="{% url 'tag_create' %}">Create a tag</a></p>
+<ul>
+    {% for tag in tags %}
+        <li><a href="{% url 'tag_detail' tag.pk %}">{{ tag.name }}</a></li>
+    {% empty %}
+        <li>No tags yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

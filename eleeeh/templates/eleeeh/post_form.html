@@ -1,0 +1,15 @@
+{% extends "eleeeh/base.html" %}
+{% block title %}{{ action }} post{% endblock %}
+{% block content %}
+<h2>{{ action }} post{% if author %} for {{ author.username }}{% endif %}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{{ action }}</button>
+</form>
+{% if author %}
+    <a href="{% url 'user_posts' author.pk %}">Back to posts</a>
+{% else %}
+    <a href="{% url 'post_list' %}">Back to posts</a>
+{% endif %}
+{% endblock %}
